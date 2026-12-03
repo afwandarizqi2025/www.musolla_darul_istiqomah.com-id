@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musholla Darul Istiqomah - Desa Situsari, Cileungsi-Jonggol, Kab. Bogor</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri untuk sentuhan Islami -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar & Transisi Halus */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+        
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(#10b981 0.75px, transparent 0.75px), radial-gradient(#fbbf24 0.75px, #064e3b 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Toast Notification Container (Pengganti alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Confirmation Modal (Pengganti confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center gap-3 text-amber-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Konfirmasi Tindakan</h3>
+            </div>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-72 lg:right-6 z-40 hidden">
+        <div class="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-2xl border border-emerald-700/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800/80 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-cookie-bite text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-amber-400 flex items-center gap-2">
+                        Kebijakan HTTP Cookies & Sesi
+                        <span class="text-[10px] uppercase tracking-wider bg-emerald-800 text-emerald-200 px-2 py-0.5 rounded-full">Keamanan Sesi</span>
+                    </h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Portal <strong>Musholla Darul Istiqomah</strong> menggunakan HTTP Cookies (<code>document.cookie</code>) untuk menyimpan token autentikasi sesi login, preferensi tampilan, dan keamanan data DKM.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+                <button onclick="handleCookieConsent('essential')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                    Hanya Esensial
+                </button>
+                <button onclick="handleCookieConsent('accepted')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition">
+                    Terima Semua Cookies
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layout Utama -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Sidebar Desktop -->
+        <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-emerald-950 text-white shadow-xl z-30">
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-emerald-800/60 islamic-pattern">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-emerald-950 flex items-center justify-center shadow-lg shrink-0">
+                        <i class="fa-solid fa-mosque text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">Sistem Informasi DKM</span>
+                        <h1 class="font-extrabold text-base leading-tight text-white">Darul Istiqomah</h1>
+                    </div>
+                </div>
+                <p class="text-xs text-emerald-200/90 mt-3 flex items-start gap-1.5 leading-snug">
+                    <i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i>
+                    <span>Desa Situsari, Kec. Cileungsi-Jonggol, Kab. Bogor</span>
+                </p>
+            </div>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto" id="desktop-nav">
+                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>Dashboard Utama</span>
+                </button>
+                <button onclick="navigateTo('kas')" data-nav="kas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-wallet w-5 text-center"></i>
+                    <span>Uang Kas Musholla</span>
+                </button>
+                <button onclick="navigateTo('kegiatan')" data-nav="kegiatan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-calendar-days w-5 text-center"></i>
+                    <span>Kegiatan & Jadwal</span>
+                </button>
+                <button onclick="navigateTo('jamaah')" data-nav="jamaah" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span>Data Jamaah & DKM</span>
+                </button>
+                <div class="pt-4 mt-4 border-t border-emerald-800/60">
+                    <p class="px-4 text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-2">Akses & Keamanan</p>
+                    <button onclick="navigateTo('auth')" data-nav="auth" id="nav-auth-desktop" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                        <i class="fa-solid fa-right-to-bracket w-5 text-center"></i>
+                        <span>Login / Pendaftaran</span>
+                    </button>
+                    <button onclick="navigateTo('cookies-info')" data-nav="cookies-info" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                        <i class="fa-solid fa-shield-halved w-5 text-center"></i>
+                        <span>Inspector Cookies</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Status User & Cookie Card di Sidebar -->
+            <div class="p-4 border-t border-emerald-800/60 bg-emerald-900/40">
+                <div id="sidebar-user-box" class="mb-3">
+                    <!-- Diisi via JS -->
+                </div>
+                <div class="flex items-center justify-between text-[11px] bg-emerald-950/80 px-3 py-2 rounded-xl border border-emerald-800/70">
+                    <span class="text-emerald-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-cookie text-amber-400"></i> HTTP Cookie:
+                    </span>
+                    <span id="sidebar-cookie-badge" class="font-bold text-emerald-400">Aktif</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <div class="flex-1 lg:pl-72 flex flex-col min-h-screen pb-20 lg:pb-0">
+            
+            <!-- Top Header Bar -->
+            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3.5">
+                <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                    <!-- Mobile Brand -->
+                    <div class="flex items-center gap-2.5 lg:hidden">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center shadow">
+                            <i class="fa-solid fa-mosque"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-extrabold text-sm text-emerald-950 leading-tight">Musholla Darul Istiqomah</h1>
+                            <p class="text-[11px] text-slate-500">Desa Situsari, Cileungsi-Jonggol</p>
+                        </div>
+                    </div>
+
+                    <!-- Page Title Desktop -->
+                    <div class="hidden lg:block">
+                        <h2 id="header-page-title" class="text-lg font-extrabold text-slate-900">Dashboard Utama</h2>
+                        <p id="header-date-now" class="text-xs text-slate-500"></p>
+                    </div>
+
+                    <!-- Right Status Badges & Quick Actions -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- Cookie Status Indicator -->
+                        <button onclick="navigateTo('cookies-info')" title="Klik untuk melihat detail HTTP Cookies" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                            <span id="top-cookie-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <i class="fa-solid fa-cookie-bite text-amber-600"></i>
+                            <span id="top-cookie-status">Cookie Aktif</span>
+                        </button>
+
+                        <!-- Auth Status / Quick Login -->
+                        <div id="header-auth-area">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main View Container -->
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
+                
+                <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+                <section id="view-dashboard" class="space-y-6 fade-in">
+                    <!-- Banner Sambutan Islami -->
+                    <div class="rounded-3xl islamic-pattern text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="max-w-2xl">
+                                <p class="font-arabic text-2xl sm:text-3xl text-amber-300 mb-1">السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Selamat Datang di Portal Musholla Darul Istiqomah</h2>
+                                <p class="text-sm text-emerald-100 mt-2 leading-relaxed">
+                                    Pusat informasi terpadu transparansi <strong>Uang Kas</strong>, jadwal <strong>Pengajian Rutin</strong>, <strong>Rapat DKM</strong>, <strong>Kegiatan Ramadan</strong>, serta <strong>Peringatan Hari Besar Islam (PHBI)</strong> warga Desa Situsari, Kec. Cileungsi-Jonggol, Kab. Bogor.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2.5">
+                                    <button onclick="navigateTo('kegiatan')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs sm:text-sm transition shadow">
+                                        <i class="fa-solid fa-calendar-check mr-1.5"></i> Lihat Jadwal Kegiatan
+                                    </button>
+                                    <button onclick="navigateTo('kas')" class="px-4 py-2 rounded-xl bg-emerald-800/90 hover:bg-emerald-700 text-white border border-emerald-600 font-semibold text-xs sm:text-sm transition">
+                                        <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> Laporan Keuangan Kas
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-emerald-950/70 backdrop-blur-sm border border-emerald-700/60 p-4 rounded-2xl shrink-0 md:w-64">
+                                <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1.5">
+                                    <i class="fa-solid fa-mosque"></i> Profil Lokasi
+                                </div>
+                                <p class="font-bold text-sm text-white">Musholla Darul Istiqomah</p>
+                                <p class="text-xs text-emerald-200 mt-1">Kp. Situsari, Desa Situsari, Kec. Cileungsi-Jonggol, Kabupaten Bogor, Jawa Barat 16820</p>
+                                <div class="mt-3 pt-2.5 border-t border-emerald-800 flex items-center justify-between text-xs">
+                                    <span class="text-emerald-300">Status DKM:</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Aktif & Terbuka</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Kartu Statistik Utama -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Saldo Kas -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Total Saldo Kas</span>
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-vault"></i>
+                                </div>
+                            </div>
+                            <p id="stat-saldo" class="text-lg sm:text-xl font-extrabold text-emerald-800">Rp 0</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Dana umat terverifikasi</p>
+                        </div>
+
+                        <!-- Pemasukan Bulan Ini -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Pemasukan</span>
+                                <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </div>
+                            </div>
+                            <p id="stat-pemasukan" class="text-lg sm:text-xl font-extrabold text-teal-700">Rp 0</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Infaq, Shodaqoh & Donasi</p>
+                        </div>
+
+                        <!-- Pengeluaran Bulan Ini -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Pengeluaran</span>
+                                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-arrow-trend-down"></i>
+                                </div>
+                            </div>
+                            <p id="stat-pengeluaran" class="text-lg sm:text-xl font-extrabold text-rose-600">Rp 0</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Operasional & Kegiatan</p>
+                        </div>
+
+                        <!-- Kegiatan Mendatang -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Agenda Aktif</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-calendar-day"></i>
+                                </div>
+                            </div>
+                            <p id="stat-kegiatan" class="text-lg sm:text-xl font-extrabold text-slate-900">0 Agenda</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Pengajian, Rapat & PHBI</p>
+                        </div>
+
+                        <!-- Jamaah Terdaftar -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Jamaah Akun</span>
+                                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                            </div>
+                            <p id="stat-jamaah" class="text-lg sm:text-xl font-extrabold text-slate-900">0 Warga</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Terdaftar di sistem</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Keuangan & Sorotan Agenda Terdekat -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Grafik Pemasukan vs Pengeluaran -->
+                        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="font-bold text-base text-slate-900">Grafik Keuangan Uang Kas Musholla</h3>
+                                    <p class="text-xs text-slate-500">Perbandingan Pemasukan vs Pengeluaran per Kategori Utama</p>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start">
+                                    Update Real-Time
+                                </span>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="kasChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Sorotan Agenda Terdekat -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-base text-slate-900">Agenda Terdekat</h3>
+                                <button onclick="navigateTo('kegiatan')" class="text-xs font-bold text-emerald-700 hover:underline">Semua &rarr;</button>
+                            </div>
+                            <div id="dashboard-upcoming-list" class="space-y-3 flex-1">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: UANG KAS ==================== -->
+                <section id="view-kas" class="hidden space-y-6 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">Manajemen Uang Kas Musholla</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Laporan transparansi pemasukan & pengeluaran dana umat Musholla Darul Istiqomah</p>
+                        </div>
+                        <div id="kas-admin-action">
+                            <!-- Tombol tambah transaksi muncul jika login sebagai Admin DKM -->
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Saldo Bar -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 text-white p-5 rounded-2xl shadow">
+                            <p class="text-xs text-emerald-200 font-semibold uppercase">Saldo Akhir Kas Saat Ini</p>
+                            <p id="kas-page-saldo" class="text-2xl font-extrabold text-amber-400 mt-1">Rp 0</p>
+                            <p class="text-xs text-emerald-300 mt-2"><i class="fa-solid fa-circle-check mr-1"></i> Audit Bendahara DKM Desa Situsari</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Total Pemasukan Tercatat</p>
+                            <p id="kas-page-in" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</p>
+                            <p class="text-xs text-slate-400 mt-2">Infaq Jumat, Donasi, Kotak Amal, Zakat/Qurban</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Total Pengeluaran Tercatat</p>
+                            <p id="kas-page-out" class="text-2xl font-extrabold text-rose-600 mt-1">Rp 0</p>
+                            <p class="text-xs text-slate-400 mt-2">Listrik/Air, Konsumsi Pengajian, Pemeliharaan</p>
+                        </div>
+                    </div>
+
+                    <!-- Form Input Transaksi Kas (Khusus Admin DKM) -->
+                    <div id="form-kas-container" class="hidden bg-white p-6 rounded-2xl border-2 border-emerald-600/30 shadow-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-base text-emerald-900 flex items-center gap-2">
+                                <i class="fa-solid fa-plus-circle text-emerald-600"></i> Catat Transaksi Uang Kas Baru
+                            </h3>
+                            <button onclick="toggleFormKas(false)" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        </div>
+                        <form id="form-kas" onsubmit="handleAddKas(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                                <input type="date" id="kas-tanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Transaksi</label>
+                                <select id="kas-jenis" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="pemasukan">Pemasukan (+)</option>
+                                    <option value="pengeluaran">Pengeluaran (-)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                                <select id="kas-kategori" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="Infaq Jumat & Kotak Amal">Infaq Jumat & Kotak Amal</option>
+                                    <option value="Donasi Pembangunan & Renovasi">Donasi Pembangunan & Renovasi</option>
+                                    <option value="Operasional Listrik & Air">Operasional Listrik & Air</option>
+                                    <option value="Konsumsi Pengajian & Rapat">Konsumsi Pengajian & Rapat</option>
+                                    <option value="Kegiatan Ramadan & PHBI">Kegiatan Ramadan & PHBI</option>
+                                    <option value="Santunan Yatim & Sosial">Santunan Yatim & Sosial</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp)</label>
+                                <input type="number" id="kas-nominal" min="1000" step="500" placeholder="Contoh: 250000" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-1">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+                                <input type="text" id="kas-keterangan" placeholder="Detail transaksi..." required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-5 flex justify-end gap-2 pt-2">
+                                <button type="button" onclick="toggleFormKas(false)" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Batal</button>
+                                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow">Simpan Transaksi Kas</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Filter Transaksi Kas -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                            <select id="filter-kas-jenis" onchange="renderKasTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="all">Semua Jenis Transaksi</option>
+                                <option value="pemasukan">Hanya Pemasukan</option>
+                                <option value="pengeluaran">Hanya Pengeluaran</option>
+                            </select>
+                            <select id="filter-kas-kategori" onchange="renderKasTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="all">Semua Kategori</option>
+                                <option value="Infaq Jumat & Kotak Amal">Infaq Jumat & Kotak Amal</option>
+                                <option value="Donasi Pembangunan & Renovasi">Donasi Pembangunan & Renovasi</option>
+                                <option value="Operasional Listrik & Air">Operasional Listrik & Air</option>
+                                <option value="Konsumsi Pengajian & Rapat">Konsumsi Pengajian & Rapat</option>
+                                <option value="Kegiatan Ramadan & PHBI">Kegiatan Ramadan & PHBI</option>
+                                <option value="Santunan Yatim & Sosial">Santunan Yatim & Sosial</option>
+                            </select>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="search-kas" onkeyup="renderKasTable()" placeholder="Cari keterangan kas..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Tabel Riwayat Uang Kas -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100/80 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                        <th class="py-3.5 px-4 font-bold">Tanggal</th>
+                                        <th class="py-3.5 px-4 font-bold">Keterangan</th>
+                                        <th class="py-3.5 px-4 font-bold">Kategori</th>
+                                        <th class="py-3.5 px-4 font-bold">Jenis</th>
+                                        <th class="py-3.5 px-4 font-bold text-right">Nominal</th>
+                                        <th class="py-3.5 px-4 font-bold text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="kas-table-body" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Diisi via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: KEGIATAN & JADWAL ==================== -->
+                <section id="view-kegiatan" class="hidden space-y-6 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">Jadwal & Kegiatan Keislaman</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Pengajian Rutin, Rapat DKM, Bulan Ramadan, PHBI, dan Kegiatan Sosial Warga Situsari</p>
+                        </div>
+                        <div id="kegiatan-admin-action">
+                            <!-- Tombol tambah kegiatan muncul jika Admin DKM -->
+                        </div>
+                    </div>
+
+                    <!-- Form Tambah Kegiatan (Khusus Admin DKM) -->
+                    <div id="form-kegiatan-container" class="hidden bg-white p-6 rounded-2xl border-2 border-emerald-600/30 shadow-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-base text-emerald-900 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-plus text-emerald-600"></i> Tambah Agenda Kegiatan Baru
+                            </h3>
+                            <button onclick="toggleFormKegiatan(false)" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        </div>
+                        <form id="form-kegiatan" onsubmit="handleAddKegiatan(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kegiatan</label>
+                                <input type="text" id="keg-judul" placeholder="Contoh: Pengajian Rutin Malam Jumat" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Kegiatan</label>
+                                <select id="keg-kategori" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="Pengajian Rutin">Pengajian Rutin</option>
+                                    <option value="Rapat Pengurus & Warga">Rapat Pengurus & Warga</option>
+                                    <option value="Kegiatan Bulan Ramadan">Kegiatan Bulan Ramadan</option>
+                                    <option value="Peringatan Hari Besar Islam (PHBI)">Peringatan Hari Besar Islam (PHBI)</option>
+                                    <option value="Kegiatan Sosial & Lainnya">Kegiatan Sosial & Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal & Waktu</label>
+                                <input type="text" id="keg-waktu" placeholder="Contoh: Kamis, 10 Des 2026 • 19:30 WIB" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Penceramah / Penanggung Jawab</label>
+                                <input type="text" id="keg-pj" placeholder="Contoh: Ustadz H. Ahmad Fauzi" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Pelaksanaan</label>
+                                <input type="text" id="keg-lokasi" value="Musholla Darul Istiqomah, Desa Situsari" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Status Agenda</label>
+                                <select id="keg-status" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="Akan Datang">Akan Datang</option>
+                                    <option value="Berlangsung">Berlangsung</option>
+                                    <option value="Selesai">Selesai</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Lengkap Kegiatan</label>
+                                <textarea id="keg-deskripsi" rows="2" placeholder="Tuliskan rincian acara, materi kajian, atau perlengkapan yang perlu dibawa jamaah..." required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3 flex justify-end gap-2">
+                                <button type="button" onclick="toggleFormKegiatan(false)" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Batal</button>
+                                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow">Publikasikan Jadwal</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Filter Pill Kategori & Pencarian -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex flex-wrap gap-2" id="kegiatan-category-tabs">
+                            <button onclick="setKegiatanFilter('all')" data-cat="all" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white transition">Semua Kegiatan</button>
+                            <button onclick="setKegiatanFilter('Pengajian Rutin')" data-cat="Pengajian Rutin" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pengajian Rutin</button>
+                            <button onclick="setKegiatanFilter('Rapat Pengurus & Warga')" data-cat="Rapat Pengurus & Warga" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Rapat DKM & Warga</button>
+                            <button onclick="setKegiatanFilter('Kegiatan Bulan Ramadan')" data-cat="Kegiatan Bulan Ramadan" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Bulan Ramadan</button>
+                            <button onclick="setKegiatanFilter('Peringatan Hari Besar Islam (PHBI)')" data-cat="Peringatan Hari Besar Islam (PHBI)" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">PHBI (Hari Besar Islam)</button>
+                            <button onclick="setKegiatanFilter('Kegiatan Sosial & Lainnya')" data-cat="Kegiatan Sosial & Lainnya" class="keg-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Sosial & Lainnya</button>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="search-kegiatan" onkeyup="renderKegiatanList()" placeholder="Cari nama pengajian, penceramah, rapat, atau PHBI..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Grid Kartu Kegiatan -->
+                    <div id="kegiatan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Diisi via JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: DATA JAMAAH & DKM ==================== -->
+                <section id="view-jamaah" class="hidden space-y-6 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">Direktori Jamaah & Pengurus DKM</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Daftar warga Desa Situsari & pengurus aktif Musholla Darul Istiqomah</p>
+                        </div>
+                        <button onclick="navigateTo('auth')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition self-start">
+                            <i class="fa-solid fa-user-plus mr-1.5"></i> Daftarkan Jamaah Baru
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100/80 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                        <th class="py-3.5 px-4 font-bold">Nama Lengkap</th>
+                                        <th class="py-3.5 px-4 font-bold">Peran / Jabatan</th>
+                                        <th class="py-3.5 px-4 font-bold">RT / RW Lingkungan</th>
+                                        <th class="py-3.5 px-4 font-bold">Kontak / WhatsApp</th>
+                                        <th class="py-3.5 px-4 font-bold">Kegiatan Diikuti</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jamaah-table-body" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Diisi via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 5: LOGIN & PENDAFTARAN ==================== -->
+                <section id="view-auth" class="hidden space-y-6 fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Banner Demo Login Cepat -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-amber-950">Uji Coba Cepat (1-Klik Demo)</h3>
+                                    <p class="text-xs text-amber-800 mt-0.5">Masuk langsung sebagai <strong>Admin Pengurus DKM</strong> untuk mencoba fitur tambah/hapus Uang Kas dan Jadwal Kegiatan.</p>
+                                </div>
+                            </div>
+                            <button onclick="demoLoginAdmin()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow transition shrink-0 w-full sm:w-auto">
+                                <i class="fa-solid fa-user-shield mr-1.5 text-amber-400"></i> Demo Login Admin DKM
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Form Login -->
+                            <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                        <i class="fa-solid fa-right-to-bracket text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-extrabold text-lg text-slate-900">Masuk Akun</h3>
+                                        <p class="text-xs text-slate-500">Login Jamaah atau Pengurus DKM</p>
+                                    </div>
+                                </div>
+
+                                <form onsubmit="handleLogin(event)" class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Email atau Username</label>
+                                        <input type="text" id="login-identity" placeholder="admin@darulistiqomah.id" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+                                        <input type="password" id="login-password" placeholder="••••••••" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    </div>
+                                    <div class="flex items-center justify-between pt-1">
+                                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                                            <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                            <span class="text-xs font-semibold text-slate-700">Ingat Saya (Simpan Sesi HTTP Cookie 7 Hari)</span>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+                                        Masuk ke Sistem
+                                    </button>
+                                </form>
+                                <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+                                    <p><strong>Akun Default Admin:</strong> <code>admin@darulistiqomah.id</code> / <code>admin123</code></p>
+                                    <p><strong>Akun Default Jamaah:</strong> <code>jamaah@situsari.id</code> / <code>jamaah123</code></p>
+                                </div>
+                            </div>
+
+                            <!-- Form Pendaftaran Jamaah / Pengurus -->
+                            <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                        <i class="fa-solid fa-user-plus text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-extrabold text-lg text-slate-900">Pendaftaran Jamaah</h3>
+                                        <p class="text-xs text-slate-500">Registrasi warga Desa Situsari & sekitarnya</p>
+                                    </div>
+                                </div>
+
+                                <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                                        <input type="text" id="reg-nama" placeholder="Contoh: H. Ridwan Kamiludin" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                                            <input type="email" id="reg-email" placeholder="nama@email.com" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp</label>
+                                            <input type="tel" id="reg-wa" placeholder="0812xxxxxxxx" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat RT/RW Situsari</label>
+                                            <input type="text" id="reg-alamat" placeholder="RT 02 / RW 04 Situsari" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Keanggotaan</label>
+                                            <select id="reg-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                                <option value="Jamaah">Jamaah Umum</option>
+                                                <option value="Admin DKM">Pengurus DKM</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Buat Kata Sandi</label>
+                                        <input type="password" id="reg-password" minlength="6" placeholder="Minimal 6 karakter" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    </div>
+                                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm shadow-md transition">
+                                        Daftar & Buat Akun Sekarang
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 6: INSPECTOR COOKIES ==================== -->
+                <section id="view-cookies-info" class="hidden space-y-6 fade-in">
+                    <div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-cookie-bite text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-slate-900">Manajemen & Inspector HTTP Cookies</h2>
+                                <p class="text-xs text-slate-500">Transparansi penyimpanan sesi <code>document.cookie</code> pada browser Anda</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 text-emerald-300 p-4 rounded-2xl font-mono text-xs overflow-x-auto">
+                            <p class="text-slate-400 mb-1">// Nilai mentah document.cookie saat ini:</p>
+                            <p id="raw-cookie-display" class="break-all">Memuat data cookie...</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-800 mb-1">1. mdi_session_token</p>
+                                <p class="text-slate-600">Menyimpan token identitas login aktif dan peran (Admin DKM / Jamaah) agar sesi tetap terjaga saat halaman dimuat ulang.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-800 mb-1">2. mdi_cookie_consent</p>
+                                <p class="text-slate-600">Mencatat status persetujuan kebijakan privasi cookies pengguna (Accepted / Essential).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="resetAllCookies()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                                <i class="fa-solid fa-trash-can mr-1.5"></i> Hapus Semua Cookies & Reset Banner
+                            </button>
+                            <button onclick="refreshCookieInspector()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                                <i class="fa-solid fa-rotate mr-1.5"></i> Segarkan Status
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="bg-white border-t border-slate-200 py-5 px-4 sm:px-8 mt-auto">
+                <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                    <p class="font-semibold text-slate-700">&copy; 2026 DKM Musholla Darul Istiqomah — Desa Situsari, Kec. Cileungsi-Jonggol, Kab. Bogor.</p>
+                    <p>Transparansi Umat &bull; Ukhuwah Islamiyah</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar untuk Mobile -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around items-center py-2 px-1 shadow-lg">
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="mob-nav-btn flex flex-col items-center justify-center p-1.5 rounded-xl text-[11px] font-semibold text-slate-500">
+            <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
+            <span>Dashboard</span>
+        </button>
+        <button onclick="navigateTo('kas')" data-nav="kas" class="mob-nav-btn flex flex-col items-center justify-center p-1.5 rounded-xl text-[11px] font-semibold text-slate-500">
+            <i class="fa-solid fa-wallet text-base mb-0.5"></i>
+            <span>Uang Kas</span>
+        </button>
+        <button onclick="navigateTo('kegiatan')" data-nav="kegiatan" class="mob-nav-btn flex flex-col items-center justify-center p-1.5 rounded-xl text-[11px] font-semibold text-slate-500">
+            <i class="fa-solid fa-calendar-days text-base mb-0.5"></i>
+            <span>Kegiatan</span>
+        </button>
+        <button onclick="navigateTo('jamaah')" data-nav="jamaah" class="mob-nav-btn flex flex-col items-center justify-center p-1.5 rounded-xl text-[11px] font-semibold text-slate-500">
+            <i class="fa-solid fa-users text-base mb-0.5"></i>
+            <span>Jamaah</span>
+        </button>
+        <button onclick="navigateTo('auth')" data-nav="auth" class="mob-nav-btn flex flex-col items-center justify-center p-1.5 rounded-xl text-[11px] font-semibold text-slate-500">
+            <i class="fa-solid fa-user-lock text-base mb-0.5"></i>
+            <span id="mob-auth-label">Masuk</span>
+        </button>
+    </nav>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==================== 1. MANAJEMEN HTTP COOKIES ====================
+        const CookieManager = {
+            set(name, value, days = 7) {
+                let expires = "";
+                if (days) {
+                    const date = new Date();
+                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    expires = "; expires=" + date.toUTCString();
+                }
+                document.cookie = name + "=" + encodeURIComponent(value) + expires + "; path=/; SameSite=Lax";
+                updateCookieIndicators();
+            },
+            get(name) {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+                }
+                return null;
+            },
+            erase(name) {
+                document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+                updateCookieIndicators();
+            }
+        };
+
+        // ==================== 2. DATA AWAL REALISTIS DESA SITUSARI ====================
+        const DEFAULT_USERS = [
+            {
+                id: 'u1',
+                nama: 'Ustadz H. Ahmad Fauzi, S.Ag',
+                email: 'admin@darulistiqomah.id',
+                password: 'admin123',
+                role: 'Admin DKM',
+                wa: '0812-8841-2201',
+                alamat: 'Kp. Situsari RT 01/RW 02, Desa Situsari',
+                joinedEvents: ['k1', 'k2', 'k3']
+            },
+            {
+                id: 'u2',
+                nama: 'Bpk. H. Endang Suhendar',
+                email: 'bendahara@darulistiqomah.id',
+                password: 'admin123',
+                role: 'Admin DKM',
+                wa: '0813-1920-4410',
+                alamat: 'Perum Situsari Indah Blok B4, Desa Situsari',
+                joinedEvents: ['k2', 'k5']
+            },
+            {
+                id: 'u3',
+                nama: 'Ibu Hj. Siti Aminah',
+                email: 'jamaah@situsari.id',
+                password: 'jamaah123',
+                role: 'Jamaah',
+                wa: '0857-7721-9034',
+                alamat: 'Kp. Situsari RT 03/RW 02, Desa Situsari',
+                joinedEvents: ['k1', 'k4']
+            },
+            {
+                id: 'u4',
+                nama: 'Sdr. Muhammad Rizky Pratama',
+                email: 'rizky.remaja@situsari.id',
+                password: 'jamaah123',
+                role: 'Jamaah',
+                wa: '0896-5510-3321',
+                alamat: 'Kp. Situsari RT 02/RW 01, Desa Situsari',
+                joinedEvents: ['k3', 'k6']
+            }
+        ];
+
+        const DEFAULT_KAS = [
+            { id: 't1', tanggal: '2026-11-27', jenis: 'pemasukan', kategori: 'Infaq Jumat & Kotak Amal', nominal: 1850000, keterangan: 'Infaq Kotak Amal Sholat Jumat Pekan ke-4 November' },
+            { id: 't2', tanggal: '2026-11-28', jenis: 'pemasukan', kategori: 'Donasi Pembangunan & Renovasi', nominal: 3500000, keterangan: 'Donasi Hamba Allah Warga Desa Situsari untuk Tempat Wudhu' },
+            { id: 't3', tanggal: '2026-11-29', jenis: 'pengeluaran', kategori: 'Operasional Listrik & Air', nominal: 485000, keterangan: 'Pembayaran Token Listrik & Perawatan Pompa Air Musholla' },
+            { id: 't4', tanggal: '2026-11-30', jenis: 'pengeluaran', kategori: 'Konsumsi Pengajian & Rapat', nominal: 350000, keterangan: 'Snack & Air Mineral Pengajian Rutin Ibu-ibu Majelis Taklim' },
+            { id: 't5', tanggal: '2026-12-01', jenis: 'pemasukan', kategori: 'Infaq Jumat & Kotak Amal', nominal: 1420000, keterangan: 'Infaq Rutin Bulanan Jamaah Blok C Situsari' },
+            { id: 't6', tanggal: '2026-12-02', jenis: 'pengeluaran', kategori: 'Santunan Yatim & Sosial', nominal: 1200000, keterangan: 'Santunan Bulanan 6 Anak Yatim Lingkungan Desa Situsari' },
+            { id: 't7', tanggal: '2026-12-03', jenis: 'pemasukan', kategori: 'Kegiatan Ramadan & PHBI', nominal: 2250000, keterangan: 'Dana Awal Panitia Persiapan PHBI & Tarhib Ramadan 1448 H' }
+        ];
+
+        const DEFAULT_KEGIATAN = [
+            {
+                id: 'k1',
+                judul: 'Pengajian Rutin Malam Jumat (Yasin, Tahlil & Kajian Fiqih)',
+                kategori: 'Pengajian Rutin',
+                waktu: 'Setiap Kamis Malam Jumat • 19:45 WIB (Ba\'da Isya)',
+                pj: 'Ustadz H. Ahmad Fauzi, S.Ag',
+                lokasi: 'Ruang Utama Musholla Darul Istiqomah, Situsari',
+                status: 'Berlangsung',
+                deskripsi: 'Pembacaan Surah Yasin, Tahlil, dan kajian kitab Safinatun Najah bersama seluruh jamaah bapak-bapak dan remaja Desa Situsari.',
+                peserta: ['Ustadz H. Ahmad Fauzi, S.Ag', 'Ibu Hj. Siti Aminah']
+            },
+            {
+                id: 'k2',
+                judul: 'Rapat Koordinasi Pengurus DKM, Ketua RT & Tokoh Masyarakat',
+                kategori: 'Rapat Pengurus & Warga',
+                waktu: 'Sabtu, 05 Desember 2026 • 20:00 WIB',
+                pj: 'Bpk. H. Endang Suhendar (Ketua DKM)',
+                lokasi: 'Serambi Musholla Darul Istiqomah, Desa Situsari',
+                status: 'Akan Datang',
+                deskripsi: 'Pembahasan laporan akhir tahun kas musholla, perbaikan kanopi halaman, dan pembentukan panitia kegiatan menyambut Bulan Suci Ramadan.',
+                peserta: ['Ustadz H. Ahmad Fauzi, S.Ag', 'Bpk. H. Endang Suhendar']
+            },
+            {
+                id: 'k3',
+                judul: 'Tarhib & Program Amaliah Bulan Suci Ramadan 1448 H',
+                kategori: 'Kegiatan Bulan Ramadan',
+                waktu: 'Menjelang & Selama Bulan Ramadan • 17:30 - 21:30 WIB',
+                pj: 'Panitia Amaliah Ramadan DKM Darul Istiqomah',
+                lokasi: 'Musholla Darul Istiqomah, Kec. Cileungsi-Jonggol',
+                status: 'Akan Datang',
+                deskripsi: 'Rangkaian Sholat Tarawih berjamaah, Tadarus Al-Qur\'an one day one juz, Buka Puasa Bersama warga setiap akhir pekan, I\'tikaf 10 malam terakhir, serta penerimaan & penyaluran Zakat Fitrah.',
+                peserta: ['Ustadz H. Ahmad Fauzi, S.Ag', 'Sdr. Muhammad Rizky Pratama']
+            },
+            {
+                id: 'k4',
+                judul: 'Peringatan Isra Mi\'raj Nabi Muhammad SAW 1448 H',
+                kategori: 'Peringatan Hari Besar Islam (PHBI)',
+                waktu: 'Sabtu, 16 Januari 2027 • 19:30 WIB',
+                pj: 'KH. Zainuddin Al-Bughuri (Penceramah Tamu)',
+                lokasi: 'Halaman & Ruang Utama Musholla Darul Istiqomah',
+                status: 'Akan Datang',
+                deskripsi: 'Tabligh Akbar memperingati perjalanan agung Isra Mi\'raj Nabi Muhammad SAW dengan tema "Menegakkan Sholat sebagai Tiang Agama dan Pemersatu Warga Situsari". Dimeriahkan tim Hadroh Remaja.',
+                peserta: ['Ibu Hj. Siti Aminah']
+            },
+            {
+                id: 'k5',
+                judul: 'Majelis Taklim Ibu-Ibu & Muslimah Desa Situsari',
+                kategori: 'Pengajian Rutin',
+                waktu: 'Setiap Minggu Pagi • 08:30 - 10:30 WIB',
+                pj: 'Ustadzah Hj. Nurhayati',
+                lokasi: 'Musholla Darul Istiqomah, Desa Situsari',
+                status: 'Akan Datang',
+                deskripsi: 'Kajian Tafsir Al-Qur\'an, tahsin bacaan Al-Fatihah, serta pembinaan keluarga sakinah mawaddah warahmah.',
+                peserta: ['Bpk. H. Endang Suhendar']
+            },
+            {
+                id: 'k6',
+                judul: 'Kerja Bakti Jumat Bersih & Santunan Anak Yatim Situsari',
+                kategori: 'Kegiatan Sosial & Lainnya',
+                waktu: 'Jumat, 11 Desember 2026 • 07:00 WIB',
+                pj: 'Seksi Pemuda & Sosial DKM',
+                lokasi: 'Lingkungan Musholla Darul Istiqomah, Situsari',
+                status: 'Akan Datang',
+                deskripsi: 'Gotong royong membersihkan karpet, tempat wudhu, saluran air sekitar musholla dilanjutkan santunan paket sembako untuk anak yatim & dhuafa warga Situsari.',
+                peserta: ['Sdr. Muhammad Rizky Pratama']
+            }
+        ];
+
+        // ==================== 3. STATE APLIKASI (LOCALSTORAGE + COOKIES) ====================
+        let state = {
+            users: JSON.parse(localStorage.getItem('mdi_users')) || DEFAULT_USERS,
+            kas: JSON.parse(localStorage.getItem('mdi_kas')) || DEFAULT_KAS,
+            kegiatan: JSON.parse(localStorage.getItem('mdi_kegiatan')) || DEFAULT_KEGIATAN,
+            currentUser: null,
+            activeView: 'dashboard',
+            kegiatanFilter: 'all',
+            chartInstance: null
+        };
+
+        function saveData() {
+            localStorage.setItem('mdi_users', JSON.stringify(state.users));
+            localStorage.setItem('mdi_kas', JSON.stringify(state.kas));
+            localStorage.setItem('mdi_kegiatan', JSON.stringify(state.kegiatan));
+        }
+
+        // Pulihkan sesi dari HTTP Cookie saat aplikasi dibuka
+        function restoreSessionFromCookie() {
+            const sessionCookie = CookieManager.get('mdi_session_token');
+            if (sessionCookie) {
+                try {
+                    const parsed = JSON.parse(sessionCookie);
+                    const foundUser = state.users.find(u => u.id === parsed.userId);
+                    if (foundUser) {
+                        state.currentUser = foundUser;
+                    }
+                } catch (e) {
+                    CookieManager.erase('mdi_session_token');
+                }
+            }
+        }
+
+        // ==================== 4. UTILITAS UI (TOAST, FORMAT RUPIAH, KONFIRMASI) ====================
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-600',
+                error: 'bg-rose-800 text-white border-rose-500',
+                info: 'bg-slate-900 text-white border-amber-400'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-300',
+                info: 'fa-circle-info text-amber-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border ${colors[type]} fade-in text-xs sm:text-sm font-medium`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-base shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3500);
+        }
+
+        function customConfirm(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            document.getElementById('confirm-cancel-btn').onclick = cleanup;
+            document.getElementById('confirm-ok-btn').onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        // ==================== 5. NAVIGASI SPA ====================
+        function navigateTo(viewName) {
+            state.activeView = viewName;
+            const views = ['dashboard', 'kas', 'kegiatan', 'jamaah', 'auth', 'cookies-info'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) {
+                    if (v === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Update Judul Header Desktop
+            const titles = {
+                'dashboard': 'Dashboard Utama Musholla',
+                'kas': 'Manajemen Uang Kas & Keuangan',
+                'kegiatan': 'Jadwal & Kegiatan Keislaman',
+                'jamaah': 'Data Jamaah & Pengurus DKM',
+                'auth': 'Autentikasi & Pendaftaran Jamaah',
+                'cookies-info': 'Inspector HTTP Cookies & Keamanan Sesi'
+            };
+            document.getElementById('header-page-title').textContent = titles[viewName] || 'Musholla Darul Istiqomah';
+
+            // Update Active State Sidebar Desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === viewName) {
+                    btn.classList.add('bg-emerald-800', 'text-amber-300', 'shadow-sm');
+                    btn.classList.remove('text-emerald-100', 'hover:bg-emerald-900/60');
+                } else {
+                    btn.classList.remove('bg-emerald-800', 'text-amber-300', 'shadow-sm');
+                    btn.classList.add('text-emerald-100', 'hover:bg-emerald-900/60');
+                }
+            });
+
+            // Update Active State Bottom Nav Mobile
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === viewName) {
+                    btn.classList.add('text-emerald-800', 'bg-emerald-50');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-emerald-800', 'bg-emerald-50');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            // Refresh komponen spesifik view
+            if (viewName === 'dashboard') renderDashboard();
+            if (viewName === 'kas') renderKasPage();
+            if (viewName === 'kegiatan') renderKegiatanPage();
+            if (viewName === 'jamaah') renderJamaahTable();
+            if (viewName === 'cookies-info') refreshCookieInspector();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== 6. AUTENTIKASI & ROLE MANAGEMENT ====================
+        function isAdmin() {
+            return state.currentUser && state.currentUser.role === 'Admin DKM';
+        }
+
+        function updateAuthUI() {
+            const headerAuth = document.getElementById('header-auth-area');
+            const sidebarUser = document.getElementById('sidebar-user-box');
+            const mobAuthLabel = document.getElementById('mob-auth-label');
+
+            if (state.currentUser) {
+                const badgeColor = isAdmin() ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-200 text-emerald-900';
+                headerAuth.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs font-bold text-slate-900 leading-tight">${state.currentUser.nama}</p>
+                            <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeColor}">${state.currentUser.role}</span>
+                        </div>
+                        <button onclick="handleLogout()" title="Keluar Sesi" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                            <i class="fa-solid fa-right-from-bracket sm:mr-1"></i> <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </div>
+                `;
+
+                sidebarUser.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center text-sm shrink-0">
+                            ${state.currentUser.nama.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs font-bold text-white truncate">${state.currentUser.nama}</p>
+                            <p class="text-[10px] text-amber-300 font-semibold">${state.currentUser.role}</p>
+                        </div>
+                    </div>
+                `;
+                mobAuthLabel.textContent = 'Akun';
+            } else {
+                headerAuth.innerHTML = `
+                    <button onclick="navigateTo('auth')" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-sm transition">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5 text-amber-400"></i> Masuk / Daftar
+                    </button>
+                `;
+
+                sidebarUser.innerHTML = `
+                    <div class="text-xs text-emerald-200">
+                        <p class="font-semibold text-white">Mode Pengunjung</p>
+                        <p class="text-[11px] text-emerald-300 mt-0.5">Silakan login untuk akses penuh DKM.</p>
+                    </div>
+                `;
+                mobAuthLabel.textContent = 'Masuk';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const identity = document.getElementById('login-identity').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const remember = document.getElementById('login-remember').checked;
+
+            const user = state.users.find(u =>
+                (u.email.toLowerCase() === identity || u.nama.toLowerCase() === identity) &&
+                u.password === password
+            );
+
+            if (!user) {
+                showToast('Email/Username atau kata sandi salah!', 'error');
+                return;
+            }
+
+            state.currentUser = user;
+            const tokenPayload = JSON.stringify({
+                userId: user.id,
+                role: user.role,
+                loginAt: new Date().toISOString()
+            });
+
+            // Simpan ke HTTP Cookie (7 hari jika Remember Me dicentang, atau session cookie jika tidak)
+            CookieManager.set('mdi_session_token', tokenPayload, remember ? 7 : 0);
+
+            updateAuthUI();
+            showToast(`Assalamu'alaikum, ${user.nama}! Berhasil masuk sebagai ${user.role}.`, 'success');
+            navigateTo('dashboard');
+        }
+
+        function demoLoginAdmin() {
+            const adminUser = state.users.find(u => u.role === 'Admin DKM') || state.users[0];
+            state.currentUser = adminUser;
+            CookieManager.set('mdi_session_token', JSON.stringify({
+                userId: adminUser.id,
+                role: adminUser.role,
+                demo: true,
+                loginAt: new Date().toISOString()
+            }), 7);
+
+            updateAuthUI();
+            showToast(`Berhasil Demo Login sebagai ${adminUser.nama} (${adminUser.role})!`, 'success');
+            navigateTo('dashboard');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const nama = document.getElementById('reg-nama').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const wa = document.getElementById('reg-wa').value.trim();
+            const alamat = document.getElementById('reg-alamat').value.trim();
+            const role = document.getElementById('reg-role').value;
+            const password = document.getElementById('reg-password').value;
+
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+                showToast('Email tersebut sudah terdaftar! Silakan gunakan menu Masuk.', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: 'u' + Date.now(),
+                nama,
+                email,
+                password,
+                role,
+                wa,
+                alamat,
+                joinedEvents: []
+            };
+
+            state.users.push(newUser);
+            saveData();
+
+            // Otomatis login & set HTTP Cookie
+            state.currentUser = newUser;
+            CookieManager.set('mdi_session_token', JSON.stringify({
+                userId: newUser.id,
+                role: newUser.role,
+                loginAt: new Date().toISOString()
+            }), 7);
+
+            e.target.reset();
+            updateAuthUI();
+            showToast(`Pendaftaran berhasil! Selamat bergabung, ${nama}.`, 'success');
+            navigateTo('dashboard');
+        }
+
+        function handleLogout() {
+            customConfirm('Keluar dari Sesi', 'Apakah Anda yakin ingin keluar dan menghapus cookie sesi login?', () => {
+                state.currentUser = null;
+                CookieManager.erase('mdi_session_token');
+                updateAuthUI();
+                showToast('Anda telah keluar dari sesi. HTTP Cookie sesi dihapus.', 'info');
+                navigateTo('dashboard');
+            });
+        }
+
+        // ==================== 7. COOKIE CONSENT & INSPECTOR ====================
+        function checkCookieConsent() {
+            const consent = CookieManager.get('mdi_cookie_consent');
+            const banner = document.getElementById('cookie-banner');
+            if (!consent) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+            updateCookieIndicators();
+        }
+
+        function handleCookieConsent(choice) {
+            CookieManager.set('mdi_cookie_consent', choice, 30);
+            document.getElementById('cookie-banner').classList.add('hidden');
+            showToast(
+                choice === 'accepted'
+                    ? 'Preferensi disimpan: Semua HTTP Cookies diaktifkan.'
+                    : 'Preferensi disimpan: Hanya Cookies esensial sesi yang aktif.',
+                'info'
+            );
+            refreshCookieInspector();
+        }
+
+        function updateCookieIndicators() {
+            const consent = CookieManager.get('mdi_cookie_consent');
+            const session = CookieManager.get('mdi_session_token');
+            const topStatus = document.getElementById('top-cookie-status');
+            const sideBadge = document.getElementById('sidebar-cookie-badge');
+
+            if (session) {
+                if (topStatus) topStatus.textContent = 'Sesi Cookie Aktif';
+                if (sideBadge) sideBadge.textContent = 'Sesi Aktif';
+            } else if (consent) {
+                if (topStatus) topStatus.textContent = 'Cookie Disetujui';
+                if (sideBadge) sideBadge.textContent = 'Siap';
+            } else {
+                if (topStatus) topStatus.textContent = 'Menunggu Izin';
+                if (sideBadge) sideBadge.textContent = 'Menunggu';
+            }
+        }
+
+        function refreshCookieInspector() {
+            const display = document.getElementById('raw-cookie-display');
+            if (display) {
+                display.textContent = document.cookie || '(Tidak ada HTTP Cookie yang tersimpan saat ini)';
+            }
+        }
+
+        function resetAllCookies() {
+            CookieManager.erase('mdi_session_token');
+            CookieManager.erase('mdi_cookie_consent');
+            state.currentUser = null;
+            updateAuthUI();
+            checkCookieConsent();
+            refreshCookieInspector();
+            showToast('Semua HTTP Cookies telah dihapus. Banner persetujuan ditampilkan kembali.', 'info');
+        }
+
+        // ==================== 8. DASHBOARD & CHART.JS ====================
+        function calculateKasSummary() {
+            let pemasukan = 0;
+            let pengeluaran = 0;
+            state.kas.forEach(item => {
+                if (item.jenis === 'pemasukan') pemasukan += Number(item.nominal);
+                else pengeluaran += Number(item.nominal);
+            });
+            return {
+                pemasukan,
+                pengeluaran,
+                saldo: pemasukan - pengeluaran
+            };
+        }
+
+        function renderDashboard() {
+            const summary = calculateKasSummary();
+            document.getElementById('stat-saldo').textContent = formatRupiah(summary.saldo);
+            document.getElementById('stat-pemasukan').textContent = formatRupiah(summary.pemasukan);
+            document.getElementById('stat-pengeluaran').textContent = formatRupiah(summary.pengeluaran);
+            document.getElementById('stat-kegiatan').textContent = `${state.kegiatan.length} Agenda`;
+            document.getElementById('stat-jamaah').textContent = `${state.users.length} Warga`;
+
+            // Render 3 Agenda Terdekat
+            const upcomingContainer = document.getElementById('dashboard-upcoming-list');
+            const upcomingItems = state.kegiatan.slice(0, 3);
+            upcomingContainer.innerHTML = upcomingItems.map(k => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 transition">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${k.kategori}</span>
+                        <span class="text-[10px] font-semibold text-amber-700">${k.status}</span>
+                    </div>
+                    <h4 class="font-bold text-xs text-slate-900 line-clamp-1">${k.judul}</h4>
+                    <p class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> ${k.waktu}</p>
+                </div>
+            `).join('');
+
+            renderKasChart();
+        }
+
+        function renderKasChart() {
+            const ctx = document.getElementById('kasChart');
+            if (!ctx) return;
+
+            const categories = [
+                'Infaq Jumat & Kotak Amal',
+                'Donasi Pembangunan & Renovasi',
+                'Operasional Listrik & Air',
+                'Konsumsi Pengajian & Rapat',
+                'Kegiatan Ramadan & PHBI',
+                'Santunan Yatim & Sosial'
+            ];
+
+            const inData = categories.map(cat =>
+                state.kas.filter(t => t.kategori === cat && t.jenis === 'pemasukan')
+                    .reduce((acc, cur) => acc + Number(cur.nominal), 0)
+            );
+
+            const outData = categories.map(cat =>
+                state.kas.filter(t => t.kategori === cat && t.jenis === 'pengeluaran')
+                    .reduce((acc, cur) => acc + Number(cur.nominal), 0)
+            );
+
+            if (state.chartInstance) {
+                state.chartInstance.destroy();
+            }
+
+            state.chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Infaq Jumat', 'Donasi Bangunan', 'Listrik & Air', 'Konsumsi', 'Ramadan & PHBI', 'Santunan'],
+                    datasets: [
+                        {
+                            label: 'Pemasukan (Rp)',
+                            data: inData,
+                            backgroundColor: '#059669',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Pengeluaran (Rp)',
+                            data: outData,
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: 'Plus Jakarta Sans', size: 11 } } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: { size: 10 },
+                                callback: val => 'Rp ' + (val / 1000) + 'k'
+                            }
+                        },
+                        x: {
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==================== 9. MANAJEMEN UANG KAS ====================
+        function renderKasPage() {
+            const summary = calculateKasSummary();
+            document.getElementById('kas-page-saldo').textContent = formatRupiah(summary.saldo);
+            document.getElementById('kas-page-in').textContent = formatRupiah(summary.pemasukan);
+            document.getElementById('kas-page-out').textContent = formatRupiah(summary.pengeluaran);
+
+            const adminAction = document.getElementById('kas-admin-action');
+            if (isAdmin()) {
+                adminAction.innerHTML = `
+                    <button onclick="toggleFormKas(true)" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition">
+                        <i class="fa-solid fa-plus mr-1.5"></i> Input Transaksi Kas
+                    </button>
+                `;
+            } else {
+                adminAction.innerHTML = `
+                    <span class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">
+                        <i class="fa-solid fa-lock text-slate-400"></i> Login sebagai Admin DKM untuk input kas
+                    </span>
+                `;
+                toggleFormKas(false);
+            }
+
+            renderKasTable();
+        }
+
+        function toggleFormKas(show) {
+            const container = document.getElementById('form-kas-container');
+            if (show) {
+                document.getElementById('kas-tanggal').valueAsDate = new Date();
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        function handleAddKas(e) {
+            e.preventDefault();
+            if (!isAdmin()) {
+                showToast('Akses ditolak! Hanya Pengurus DKM yang dapat menambah transaksi kas.', 'error');
+                return;
+            }
+
+            const newTx = {
+                id: 't' + Date.now(),
+                tanggal: document.getElementById('kas-tanggal').value,
+                jenis: document.getElementById('kas-jenis').value,
+                kategori: document.getElementById('kas-kategori').value,
+                nominal: Number(document.getElementById('kas-nominal').value),
+                keterangan: document.getElementById('kas-keterangan').value.trim()
+            };
+
+            state.kas.unshift(newTx);
+            saveData();
+            e.target.reset();
+            toggleFormKas(false);
+            renderKasPage();
+            showToast('Transaksi Uang Kas berhasil dicatat dan dipublikasikan!', 'success');
+        }
+
+        function deleteKas(id) {
+            if (!isAdmin()) return;
+            customConfirm('Hapus Transaksi Kas', 'Data transaksi keuangan yang dihapus akan langsung mengubah total saldo kas. Lanjutkan?', () => {
+                state.kas = state.kas.filter(t => t.id !== id);
+                saveData();
+                renderKasPage();
+                showToast('Transaksi kas berhasil dihapus.', 'info');
+            });
+        }
+
+        function renderKasTable() {
+            const jenisFilter = document.getElementById('filter-kas-jenis').value;
+            const katFilter = document.getElementById('filter-kas-kategori').value;
+            const search = document.getElementById('search-kas').value.toLowerCase();
+
+            const filtered = state.kas.filter(t => {
+                const matchJenis = jenisFilter === 'all' || t.jenis === jenisFilter;
+                const matchKat = katFilter === 'all' || t.kategori === katFilter;
+                const matchSearch = t.keterangan.toLowerCase().includes(search) || t.kategori.toLowerCase().includes(search);
+                return matchJenis && matchKat && matchSearch;
+            });
+
+            const tbody = document.getElementById('kas-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Tidak ada transaksi kas yang sesuai dengan filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(t => {
+                const isIn = t.jenis === 'pemasukan';
+                return `
+                    <tr class="hover:bg-slate-50/90 transition">
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${t.tanggal}</td>
+                        <td class="py-3.5 px-4 text-xs font-bold text-slate-900">${t.keterangan}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-600">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">${t.kategori}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold ${isIn ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                <i class="fa-solid ${isIn ? 'fa-arrow-down' : 'fa-arrow-up'} text-[10px]"></i>
+                                ${isIn ? 'Pemasukan' : 'Pengeluaran'}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs font-extrabold text-right whitespace-nowrap ${isIn ? 'text-emerald-700' : 'text-rose-600'}">
+                            ${isIn ? '+' : '-'} ${formatRupiah(t.nominal)}
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            ${isAdmin()
+                                ? `<button onclick="deleteKas('${t.id}')" title="Hapus Transaksi" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition"><i class="fa-solid fa-trash-can"></i></button>`
+                                : `<span class="text-[11px] text-slate-400"><i class="fa-solid fa-check-double text-emerald-600"></i> Sah</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== 10. MANAJEMEN KEGIATAN KEISLAMAN ====================
+        function renderKegiatanPage() {
+            const adminAction = document.getElementById('kegiatan-admin-action');
+            if (isAdmin()) {
+                adminAction.innerHTML = `
+                    <button onclick="toggleFormKegiatan(true)" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition">
+                        <i class="fa-solid fa-calendar-plus mr-1.5"></i> Tambah Jadwal Kegiatan
+                    </button>
+                `;
+            } else {
+                adminAction.innerHTML = '';
+                toggleFormKegiatan(false);
+            }
+            renderKegiatanList();
+        }
+
+        function toggleFormKegiatan(show) {
+            const container = document.getElementById('form-kegiatan-container');
+            if (show) container.classList.remove('hidden');
+            else container.classList.add('hidden');
+        }
+
+        function setKegiatanFilter(cat) {
+            state.kegiatanFilter = cat;
+            document.querySelectorAll('.keg-tab-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-emerald-800', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    btn.classList.remove('bg-emerald-800', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+            renderKegiatanList();
+        }
+
+        function handleAddKegiatan(e) {
+            e.preventDefault();
+            if (!isAdmin()) return;
+
+            const newKeg = {
+                id: 'k' + Date.now(),
+                judul: document.getElementById('keg-judul').value.trim(),
+                kategori: document.getElementById('keg-kategori').value,
+                waktu: document.getElementById('keg-waktu').value.trim(),
+                pj: document.getElementById('keg-pj').value.trim(),
+                lokasi: document.getElementById('keg-lokasi').value.trim(),
+                status: document.getElementById('keg-status').value,
+                deskripsi: document.getElementById('keg-deskripsi').value.trim(),
+                peserta: [state.currentUser.nama]
+            };
+
+            state.kegiatan.unshift(newKeg);
+            saveData();
+            e.target.reset();
+            toggleFormKegiatan(false);
+            renderKegiatanList();
+            showToast('Jadwal kegiatan keislaman berhasil ditambahkan!', 'success');
+        }
+
+        function joinKegiatan(kegId) {
+            if (!state.currentUser) {
+                showToast('Silakan masuk (Login) atau daftar terlebih dahulu untuk mengikuti kegiatan.', 'info');
+                navigateTo('auth');
+                return;
+            }
+
+            const keg = state.kegiatan.find(k => k.id === kegId);
+            if (!keg) return;
+
+            if (!keg.peserta) keg.peserta = [];
+            const alreadyJoined = keg.peserta.includes(state.currentUser.nama);
+
+            if (alreadyJoined) {
+                keg.peserta = keg.peserta.filter(p => p !== state.currentUser.nama);
+                showToast(`Pendaftaran pada "${keg.judul}" dibatalkan.`, 'info');
+            } else {
+                keg.peserta.push(state.currentUser.nama);
+                showToast(`Alhamdulillah! Anda terdaftar hadir pada "${keg.judul}".`, 'success');
+            }
+
+            saveData();
+            renderKegiatanList();
+        }
+
+        function deleteKegiatan(kegId) {
+            if (!isAdmin()) return;
+            customConfirm('Hapus Jadwal Kegiatan', 'Apakah Anda yakin ingin menghapus agenda kegiatan ini?', () => {
+                state.kegiatan = state.kegiatan.filter(k => k.id !== kegId);
+                saveData();
+                renderKegiatanList();
+                showToast('Agenda kegiatan berhasil dihapus.', 'info');
+            });
+        }
+
+        function renderKegiatanList() {
+            const search = document.getElementById('search-kegiatan').value.toLowerCase();
+            const filtered = state.kegiatan.filter(k => {
+                const matchCat = state.kegiatanFilter === 'all' || k.kategori === state.kegiatanFilter;
+                const matchSearch =
+                    k.judul.toLowerCase().includes(search) ||
+                    k.pj.toLowerCase().includes(search) ||
+                    k.deskripsi.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            const grid = document.getElementById('kegiatan-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Belum ada jadwal kegiatan untuk kategori atau pencarian ini.</div>`;
+                return;
+            }
+
+            const catIcons = {
+                'Pengajian Rutin': 'fa-book-quran text-emerald-700 bg-emerald-100',
+                'Rapat Pengurus & Warga': 'fa-handshake text-indigo-700 bg-indigo-100',
+                'Kegiatan Bulan Ramadan': 'fa-moon text-amber-700 bg-amber-100',
+                'Peringatan Hari Besar Islam (PHBI)': 'fa-star-and-crescent text-teal-700 bg-teal-100',
+                'Kegiatan Sosial & Lainnya': 'fa-hand-holding-heart text-rose-700 bg-rose-100'
+            };
+
+            const statusBadge = {
+                'Akan Datang': 'bg-amber-100 text-amber-800',
+                'Berlangsung': 'bg-emerald-100 text-emerald-800',
+                'Selesai': 'bg-slate-200 text-slate-600'
+            };
+
+            grid.innerHTML = filtered.map(k => {
+                const pesertaCount = k.peserta ? k.peserta.length : 0;
+                const isJoined = state.currentUser && k.peserta && k.peserta.includes(state.currentUser.nama);
+                const iconClass = catIcons[k.kategori] || 'fa-calendar text-emerald-700 bg-emerald-100';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between p-5">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-xl ${iconClass}">
+                                    <i class="fa-solid ${iconClass.split(' ')[0]}"></i>
+                                    ${k.kategori}
+                                </span>
+                                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${statusBadge[k.status] || 'bg-slate-100'}">${k.status}</span>
+                            </div>
+
+                            <h3 class="font-extrabold text-base text-slate-900 leading-snug mb-2">${k.judul}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${k.deskripsi}</p>
+
+                            <div class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-regular fa-clock text-emerald-600 mt-0.5 w-4 text-center"></i>
+                                    <span class="font-semibold text-slate-800">${k.waktu}</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-user-tie text-emerald-600 mt-0.5 w-4 text-center"></i>
+                                    <span>${k.pj}</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-location-dot text-emerald-600 mt-0.5 w-4 text-center"></i>
+                                    <span>${k.lokasi}</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-slate-500">
+                                <i class="fa-solid fa-users text-emerald-600 mr-1"></i> ${pesertaCount} Jamaah Hadir
+                            </span>
+                            <div class="flex items-center gap-2">
+                                ${isAdmin() ? `
+                                    <button onclick="deleteKegiatan('${k.id}')" title="Hapus Kegiatan" class="p-2 rounded-xl text-rose-600 hover:bg-rose-50 transition text-xs">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="joinKegiatan('${k.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                                    isJoined
+                                        ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                        : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm'
+                                }">
+                                    ${isJoined ? '<i class="fa-solid fa-check mr-1"></i> Terdaftar' : '<i class="fa-solid fa-hand-pointer mr-1"></i> Ikut Hadir'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 11. DATA JAMAAH ====================
+        function renderJamaahTable() {
+            const tbody = document.getElementById('jamaah-table-body');
+            tbody.innerHTML = state.users.map(u => {
+                const countJoined = state.kegiatan.filter(k => k.peserta && k.peserta.includes(u.nama)).length;
+                const isAdm = u.role === 'Admin DKM';
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full ${isAdm ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-100 text-emerald-800'} font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${u.nama.charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">${u.nama}</p>
+                                    <p class="text-[11px] text-slate-400">${u.email}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            <span class="px-2.5 py-1 rounded-full font-bold ${isAdm ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                ${u.role}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-slate-600">${u.alamat}</td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${u.wa}</td>
+                        <td class="py-3.5 px-4 text-xs font-bold text-emerald-700">${countJoined} Kegiatan</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== 12. INISIALISASI APLIKASI ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Tampilkan tanggal hari ini dalam format Indonesia
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('header-date-now').textContent =
+                new Date().toLocaleDateString('id-ID', dateOptions) + ' • Desa Situsari, Cileungsi-Jonggol';
+
+            restoreSessionFromCookie();
+            checkCookieConsent();
+            updateAuthUI();
+            navigateTo('dashboard');
+        });
+    </script>
+</body>
+</html>
